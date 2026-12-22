@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!-- saved from url=(0027)http://localhost:3000/admin -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Floria, админка</title>
+  <link rel="stylesheet" href="./Floria, админка_files/css2">
+  <link rel="stylesheet" href="./Floria, админка_files/style.css">
+  <link rel="stylesheet" href="./Floria, админка_files/admin.css">
+</head>
+<body>
+  <!-- Вход. При первом запуске здесь же создаётся администратор -->
+  <main class="login" id="loginView" hidden="">
+    <form class="form" id="loginForm">
+      <h1 id="loginTitle">Вход в админку</h1>
+      <p id="setupHint" hidden="">Придумайте логин и пароль. С ними вы будете управлять магазином.</p>
+      <label>Логин <input name="login" autocomplete="username" maxlength="50" required=""></label>
+      <label>Пароль <input name="password" type="password" autocomplete="current-password" required="" minlength="0"></label>
+      <label id="repeatField" hidden="">Пароль ещё раз <input name="repeat" type="password" autocomplete="new-password"></label>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="button" id="loginButton" type="submit">Войти</button>
+      <a href="http://localhost:3000/">Вернуться в магазин</a>
+    </form>
+  </main>
+
+  <div id="adminView">
+    <header class="header admin-header">
+      <a class="logo" href="http://localhost:3000/">Floria</a>
+      <nav class="tabs" id="tabs" aria-label="Разделы админки">
+        <button type="button" data-tab="orders">Заказы <span class="cart-count" id="newCount" hidden="">0</span></button>
+        <button type="button" data-tab="products" aria-current="page">Товары</button>
+        <button type="button" data-tab="settings">Настройки</button>
+      </nav>
+      <button class="text-button" id="logout" type="button">Выйти</button>
+    </header>
+
+    <main class="admin">
+      <p class="note" id="whatsappWarning" hidden="">Название Floria пока не открывает WhatsApp: добавьте номер в настройках.</p>
+      <p class="note" id="kaspiWarning" hidden="">Клиенты пока не могут оплатить заказ: добавьте ссылку Kaspi Pay в настройках.</p>
+
+      <section id="orders" hidden="">
+        <h1>Заказы</h1>
+        <ul class="order-list" id="orderList">
+    <li class="order-row ">
+      <div>
+        <h2>Заказ 1002, 32&nbsp;000&nbsp;₸</h2>
+        <p><span class="pay pay-paid">Оплачен</span></p>
+        <p>Оформлен 22 декабря в 09:21</p>
+        <p>Доставить 22 декабря, 12:00–15:00</p>
+      </div>
+      <div>
+        <p><strong>Роза, 1 шт.</strong> Роза 40 штук</p>
+        <p class="card-text">Айнара, <a href="tel:87000000000">8 7000000000</a><br>Астана, Жубанова 10</p>
+        
+      </div>
+      <div class="order-actions">
+        <label>Статус
+          <select data-status="1002">
+            <option value="new">Новый</option><option value="assembling" selected="">Собираем</option><option value="delivering">В доставке</option><option value="done">Доставлен</option><option value="cancelled">Отменён</option>
+          </select>
+        </label>
+        <button class="text-button" type="button" data-pay="waiting" data-order="1002">Отменить отметку об оплате</button>
+        
+      </div>
+    </li>
+    <li class="order-row ">
+      <div>
+        <h2>Заказ 1001, 47&nbsp;400&nbsp;₸</h2>
+        <p><span class="pay pay-waiting">Не оплачен</span></p>
+        <p>Оформлен 22 декабря в 09:14</p>
+        <p>Доставить 22 декабря, 12:00–15:00</p>
+      </div>
+      <div>
+        <p><strong>Лаванда, 1 шт.</strong> Лаванда</p><p><strong>Доллар, 1 шт.</strong> Доллар в горшках</p><p><strong>Роза, 1 шт.</strong> Роза 40 штук</p>
+        <p class="card-text">Айнара, <a href="tel:87000000000">8 7000000000</a><br>Астана, Жубанова 10</p>
+        
+      </div>
+      <div class="order-actions">
+        <label>Статус
+          <select data-status="1001">
+            <option value="new">Новый</option><option value="assembling" selected="">Собираем</option><option value="delivering">В доставке</option><option value="done">Доставлен</option><option value="cancelled">Отменён</option>
+          </select>
+        </label>
+        <button class="button button-small" type="button" data-pay="paid" data-order="1001">Оплата получена</button>
+        
+      </div>
+    </li></ul>
+      </section>
+
+      <section id="products">
+        <div class="admin-title">
+          <h1>Товары</h1>
+          <button class="button" id="newProduct" type="button">Добавить товар</button>
+        </div>
+        <ul class="product-list" id="productList">
+    <li class="product-row ">
+      <div class="cart-image" style="background:#F9C6D8"><img src="./Floria, админка_files/529d8e108534f54cde43cd413e5c016f.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Ранункулюсы</h3>
+        <p>Ранункулюсы</p>
+        <p>Букеты</p>
+      </div>
+      <strong>50&nbsp;000&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="f9136045-c898-4c21-93f8-f12ba71fdfaf" aria-label="Изменить: Ранункулюсы">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#CFE5C4"><img src="./Floria, админка_files/b02c75ae0b06dac6e1b17d74644f04e3.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Эустома</h3>
+        <p>Эустома</p>
+        <p>Букеты</p>
+      </div>
+      <strong>32&nbsp;000&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="a94a3a0d-0335-409b-901e-1846805fa2c9" aria-label="Изменить: Эустома">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#FFE08A"><img src="./Floria, админка_files/36eb9a7a845d787809c6a467dcf0e6ed.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Гортензия</h3>
+        <p>нежные свежие гортензия</p>
+        <p>Букеты</p>
+      </div>
+      <strong>30&nbsp;000&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="4213136e-13d1-4120-b4d7-ab977195e2b8" aria-label="Изменить: Гортензия">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#BFDDF2"><img src="./Floria, админка_files/cc64c70ff68bc047f4b1f1c9e34ccb79.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Хризантема</h3>
+        <p>Нежная хризантема</p>
+        <p>Букеты</p>
+      </div>
+      <strong>7&nbsp;000&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="86c37a20-2c1e-4a71-8055-bf0c97fd48d0" aria-label="Изменить: Хризантема">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#F9C6D8"><img src="./Floria, админка_files/30efa7e3db0a66e746b0eb5ab61bb50e.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Пионовидные розы</h3>
+        <p>Свежие пионовидные розы</p>
+        <p>Букеты</p>
+      </div>
+      <strong>35&nbsp;000&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="6eda6840-81e5-4c54-adc8-d6271cafa1cf" aria-label="Изменить: Пионовидные розы">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#CFE5C4"><img src="./Floria, админка_files/4bfb8a53f0fc8ac5aa99df08f304140e.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Доллар</h3>
+        <p>Доллар в горшках</p>
+        <p>В горшках</p>
+      </div>
+      <strong>3&nbsp;500&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="c3aa95d8-796b-4826-aeb4-7f368272d107" aria-label="Изменить: Доллар">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#F9C6D8"><img src="./Floria, админка_files/e30d858820f251aadcceaf38fd829b3e.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Роза</h3>
+        <p>Роза 40 штук</p>
+        <p>Букеты</p>
+      </div>
+      <strong>30&nbsp;000&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="july" aria-label="Изменить: Роза">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#BFDDF2"><img src="./Floria, админка_files/1a8ea5c3b7dc782a8936c9f482e6cf8e.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Пиона</h3>
+        <p>Пиона 50 шт</p>
+        <p>Букеты</p>
+      </div>
+      <strong>40&nbsp;000&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="roses" aria-label="Изменить: Пиона">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#FFE08A"><img src="./Floria, админка_files/1a5a43f0af71e38449bf54d9851eec83.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Лаванда</h3>
+        <p>Лаванда</p>
+        <p>Букеты</p>
+      </div>
+      <strong>13&nbsp;900&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="peonies" aria-label="Изменить: Лаванда">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#CFE5C4"><img src="./Floria, админка_files/27da3624756741fad7820ebef7e581c5.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Тюльпани</h3>
+        <p>Свежие тюльпани 1штук</p>
+        <p>Монобукеты</p>
+      </div>
+      <strong>700&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="lavpot" aria-label="Изменить: Тюльпани">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#FFE08A"><img src="./Floria, админка_files/511b710fa3a1ae862291fd83a8cf08bc.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Первое свидание</h3>
+        <p>Гортензия</p>
+        <p>Букеты</p>
+      </div>
+      <strong>20&nbsp;000&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="date" aria-label="Изменить: Первое свидание">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#CFE5C4"><img src="./Floria, админка_files/82624dc315c2a3bc704261922e309d2b.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Орхидея</h3>
+        <p>Орхидея</p>
+        <p>Букеты</p>
+      </div>
+      <strong>8&nbsp;900&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="tulips" aria-label="Изменить: Орхидея">Изменить</button>
+    </li>
+    <li class="product-row ">
+      <div class="cart-image" style="background:#F9C6D8"><img src="./Floria, админка_files/07099fac0bfc81de4412b1ebc17eb688.jpg" alt="" loading="lazy"></div>
+      <div>
+        <h3>Садовая ромашка</h3>
+        <p>ромашка 1 шт 500тг</p>
+        <p>Монобукеты</p>
+      </div>
+      <strong>500&nbsp;₸</strong>
+      <button class="text-button" type="button" data-edit="daisypot" aria-label="Изменить: Садовая ромашка">Изменить</button>
+    </li></ul>
+      </section>
+
+      <section id="settings" hidden="">
+        <h1>Настройки</h1>
+        <form class="form settings-form" id="settingsForm">
+          <fieldset>
+            <legend>Оплата через Kaspi</legend>
+            <label>Ссылка Kaspi Pay
+              <input name="kaspiLink" type="url" placeholder="https://pay.kaspi.kz/pay/…">
+              <small>Скопируйте её в приложении Kaspi Pay.</small>
+            </label>
+            <label>QR-код Kaspi, если есть <input id="qrFile" type="file" accept="image/*"></label>
+            <div class="qr-preview" id="qrPreview">
+              <img alt="QR-код Kaspi" src="./Floria, админка_files/0918f914455184c3ba8017971b0d4e65.png">
+              <button class="text-button" id="removeQr" type="button">Убрать QR-код</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Доставка</legend>
+            <div class="form-row">
+              <label>Цена доставки, ₸ <input name="deliveryPrice" type="number" min="0" step="1" required=""></label>
+              <label>Бесплатно от, ₸ <input name="freeDeliveryFrom" type="number" min="0" step="1" required=""></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Контакты на сайте</legend>
+            <label>Номер WhatsApp
+              <input name="whatsapp" type="tel" maxlength="30" placeholder="+7 700 000 00 00">
+              <small>Откроется, когда клиент нажмёт на название Floria.</small>
+            </label>
+            <label>Города доставки через запятую <input name="cities" maxlength="1000" required=""></label>
+            <label>Адрес <input name="address" maxlength="200"></label>
+            <div class="form-row">
+              <label>Телефон <input name="phone" type="tel" maxlength="30"></label>
+              <label>Почта <input name="email" type="email" maxlength="100"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Цена за стебель в конструкторе, ₸</legend>
+            <div class="stem-prices" id="stemPrices"><label>Роза <input data-stem-price="rose" type="number" min="1" step="1" value="900" required=""></label><label>Пион <input data-stem-price="peony" type="number" min="1" step="1" value="1800" required=""></label><label>Тюльпан <input data-stem-price="tulip" type="number" min="1" step="1" value="600" required=""></label><label>Ромашка <input data-stem-price="daisy" type="number" min="1" step="1" value="400" required=""></label><label>Подсолнух <input data-stem-price="sunflower" type="number" min="1" step="1" value="1100" required=""></label><label>Лаванда <input data-stem-price="lavender" type="number" min="1" step="1" value="350" required=""></label><label>Эвкалипт <input data-stem-price="eucalyptus" type="number" min="1" step="1" value="500" required=""></label></div>
+          </fieldset>
+          <p class="form-error" id="settingsError" role="alert"></p>
+          <button class="button" type="submit">Сохранить настройки</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Добавление и изменение товара -->
+  <dialog class="cart" id="productDialog" aria-labelledby="productTitle">
+    <div class="cart-head">
+      <h2 id="productTitle">Новый товар</h2>
+      <button class="text-button" id="closeProduct" type="button">Закрыть</button>
+    </div>
+    <form class="form" id="productForm">
+      <div class="photo-preview" id="photoPreview"><img src="./Floria, админка_files/529d8e108534f54cde43cd413e5c016f.jpg" alt="" loading="lazy"></div>
+      <label>Фото <input id="photoFile" type="file" accept="image/*"></label>
+      <label>Название <input name="name" maxlength="80" required=""></label>
+      <label>Описание <textarea name="text" rows="3" maxlength="500" required=""></textarea></label>
+      <div class="form-row">
+        <label>Цена, ₸ <input name="price" type="number" min="1" max="10000000" step="1" required=""></label>
+        <label>Категория <select name="category"><option value="mix">Букеты</option><option value="mono">Монобукеты</option><option value="pot">В горшках</option></select></label>
+      </div>
+      <fieldset class="flower-picker">
+        <legend>Какие цветы внутри</legend>
+        <div class="chips" id="flowerPicker"><label class="chip"><input type="checkbox" name="flower" value="Розы">Розы</label><label class="chip"><input type="checkbox" name="flower" value="Кустовые розы">Кустовые розы</label><label class="chip"><input type="checkbox" name="flower" value="Пионовидные розы">Пионовидные розы</label><label class="chip"><input type="checkbox" name="flower" value="Пионы">Пионы</label><label class="chip"><input type="checkbox" name="flower" value="Тюльпаны">Тюльпаны</label><label class="chip"><input type="checkbox" name="flower" value="Хризантемы">Хризантемы</label><label class="chip"><input type="checkbox" name="flower" value="Гортензии">Гортензии</label><label class="chip"><input type="checkbox" name="flower" value="Эустомы">Эустомы</label><label class="chip"><input type="checkbox" name="flower" value="Ранункулюсы">Ранункулюсы</label><label class="chip"><input type="checkbox" name="flower" value="Гвоздики">Гвоздики</label><label class="chip"><input type="checkbox" name="flower" value="Лилии">Лилии</label><label class="chip"><input type="checkbox" name="flower" value="Орхидеи">Орхидеи</label><label class="chip"><input type="checkbox" name="flower" value="Альстромерии">Альстромерии</label><label class="chip"><input type="checkbox" name="flower" value="Ромашки">Ромашки</label><label class="chip"><input type="checkbox" name="flower" value="Подсолнухи">Подсолнухи</label><label class="chip"><input type="checkbox" name="flower" value="Ирисы">Ирисы</label><label class="chip"><input type="checkbox" name="flower" value="Каллы">Каллы</label><label class="chip"><input type="checkbox" name="flower" value="Гипсофила">Гипсофила</label><label class="chip"><input type="checkbox" name="flower" value="Лаванда">Лаванда</label><label class="chip"><input type="checkbox" name="flower" value="Эвкалипт">Эвкалипт</label></div>
+      </fieldset>
+      <label class="check"><input name="visible" type="checkbox"> Показывать в магазине</label>
+      <p class="form-error" id="productError" role="alert"></p>
+      <button class="button" id="saveProduct" type="submit">Сохранить товар</button>
+      <button class="text-button" id="deleteProduct" type="button" hidden="">Удалить товар</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status">Товар сохранён</div>
+
+  <script src="./Floria, админка_files/common.js.загрузка"></script>
+  <script src="./Floria, админка_files/flowers.js.загрузка"></script>
+  <script type="module" src="./Floria, админка_files/admin.js.загрузка"></script>
+
+
+</body></html>

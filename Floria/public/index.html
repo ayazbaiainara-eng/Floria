@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floria, доставка цветов</title>
+  <meta name="description" content="Букеты, монобукеты и цветы в горшках с доставкой. Оплата через Kaspi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="header">
+    <!-- Название открывает WhatsApp, номер задаётся в админке -->
+    <a class="logo" data-whatsapp href="#catalog">Floria</a>
+    <label class="city">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5Z" fill="currentColor"/></svg>
+      <select id="city" aria-label="Город доставки"></select>
+    </label>
+    <form class="search" id="searchForm" role="search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4.500 4.500"/></svg>
+      <input id="search" type="search" placeholder="Найти букет или цветок" aria-label="Поиск по каталогу" autocomplete="off">
+    </form>
+    <nav class="nav" aria-label="Меню">
+      <a href="/admin">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>
+        Вход
+      </a>
+      <button id="openCart" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7ZM8.500 10V6a3.500 3.500 0 0 1 7 0v4"/></svg>
+        Корзина
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Каталог -->
+    <section class="page" id="catalogView">
+      <div class="catalog-title">
+        <h1>Каталог цветов</h1>
+        <a href="#builder">Собрать свой букет</a>
+      </div>
+      <div class="catalog">
+        <div class="catalog-bar">
+          <button class="filter-button" id="toggleFilters" type="button" aria-expanded="false" aria-controls="filters">Фильтры <span id="filterCount"></span></button>
+          <span id="found" role="status"></span>
+          <select id="sort" aria-label="Сортировка">
+            <option value="popular">Сначала новые</option>
+            <option value="cheap">Сначала дешёвые</option>
+            <option value="expensive">Сначала дорогие</option>
+          </select>
+        </div>
+        <form class="filters" id="filters" aria-label="Фильтры">
+          <fieldset>
+            <legend>Цена</legend>
+            <div class="price-row">
+              <span>от 0 до</span>
+              <input id="priceTo" type="number" min="0" step="1" inputmode="numeric" aria-label="Цена до, тенге">
+              <span>₸</span>
+            </div>
+            <input class="price-range" id="priceRange" type="range" min="0" step="500" aria-label="Цена до, тенге">
+          </fieldset>
+          <fieldset><legend>Цветы</legend><div class="chips" id="flowerFilter"></div></fieldset>
+          <fieldset><legend>Раздел</legend><div class="chips" id="categoryFilter"></div></fieldset>
+          <button class="text-button" id="resetFilters" type="button" hidden>Сбросить фильтры</button>
+        </form>
+        <div>
+          <ul class="cards" id="products"></ul>
+          <div class="nothing" id="nothing" hidden>
+            <p>Ничего не нашлось. Попробуйте другой цветок или цену.</p>
+            <button class="button" id="nothingReset" type="button">Показать все цветы</button>
+          </div>
+          <button class="button show-more" id="showMore" type="button" hidden>Показать ещё</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Страница товара: содержимое рисует js/app.js -->
+    <section class="page" id="productView" hidden></section>
+
+    <!-- Конструктор букета -->
+    <section class="page" id="builderView" hidden>
+      <a class="back" href="#catalog">Назад в каталог</a>
+      <div class="builder">
+        <div class="builder-vase" id="vase" role="img" aria-label="Ваш букет"></div>
+        <div>
+          <h1>Соберите свой букет</h1>
+          <p>Добавляйте стебли, и они появятся в вазе. Мы соберём такой же и привезём.</p>
+          <ul class="stems" id="stems"></ul>
+          <div class="builder-buy">
+            <button class="button" id="addCustom" type="button"></button>
+            <button class="text-button" id="clearCustom" type="button">Очистить вазу</button>
+          </div>
+          <p id="builderStatus" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div>
+      <p><a class="logo" data-whatsapp href="#catalog">Floria</a></p>
+      <!-- Контакты меняются в админке -->
+      <address id="contactList"></address>
+    </div>
+    <div>
+      <h2>Доставка</h2>
+      <p>Каждый день с 9:00 до 21:00. Привезём сегодня, если заказать до 18:00.</p>
+      <p id="deliveryPrice"></p>
+    </div>
+    <div>
+      <h2>Оплата</h2>
+      <p>Через Kaspi сразу после оформления заказа.</p>
+    </div>
+    <div>
+      <h2>Чтобы букет стоял дольше</h2>
+      <p>Подрежьте стебли наискосок, уберите листья под водой и меняйте воду каждый день или два.</p>
+    </div>
+  </footer>
+
+  <!-- Корзина: содержимое рисует js/app.js -->
+  <dialog class="cart" id="cart" aria-labelledby="cartTitle">
+    <div class="cart-head">
+      <h2 id="cartTitle">Корзина</h2>
+      <button class="text-button" id="closeCart" type="button">Закрыть</button>
+    </div>
+
+    <div id="cartView">
+      <ul class="cart-items" id="cartItems"></ul>
+      <p class="cart-empty" id="cartEmpty">Здесь пока пусто. Выберите букет в каталоге или соберите свой.</p>
+      <div id="cartSummary">
+        <dl class="totals" id="totals"></dl>
+        <button class="button" id="toCheckout" type="button">Оформить заказ</button>
+      </div>
+      <button class="text-button" id="myOrder" type="button" hidden></button>
+    </div>
+
+    <form class="form" id="checkout" hidden>
+      <label>Имя <input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Телефон <input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00" maxlength="30" required></label>
+      <label>Адрес доставки, <span id="orderCity"></span> <input name="address" autocomplete="street-address" maxlength="300" required></label>
+      <div class="form-row">
+        <label>Дата <input name="date" type="date" required></label>
+        <label>Время <select name="time"></select></label>
+      </div>
+      <label>Текст открытки, если нужна <textarea name="card" rows="3" maxlength="200"></textarea></label>
+      <p class="form-error" id="orderError" role="alert"></p>
+      <button class="button" type="submit" id="submitOrder">Заказать</button>
+      <button class="text-button" type="button" id="backToCart">Вернуться в корзину</button>
+    </form>
+
+    <!-- Оплата и статус заказа -->
+    <div class="order" id="order" tabindex="-1" hidden></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/flowers.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

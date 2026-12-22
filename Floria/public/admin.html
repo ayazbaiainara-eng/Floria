@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Floria, админка</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Вход. При первом запуске здесь же создаётся администратор -->
+  <main class="login" id="loginView" hidden>
+    <form class="form" id="loginForm">
+      <h1 id="loginTitle">Вход в админку</h1>
+      <p id="setupHint" hidden>Придумайте логин и пароль. С ними вы будете управлять магазином.</p>
+      <label>Логин <input name="login" autocomplete="username" maxlength="50" required></label>
+      <label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+      <label id="repeatField" hidden>Пароль ещё раз <input name="repeat" type="password" autocomplete="new-password"></label>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="button" id="loginButton" type="submit">Войти</button>
+      <a href="/">Вернуться в магазин</a>
+    </form>
+  </main>
+
+  <div id="adminView" hidden>
+    <header class="header admin-header">
+      <a class="logo" href="/">Floria</a>
+      <nav class="tabs" id="tabs" aria-label="Разделы админки">
+        <button type="button" data-tab="orders">Заказы <span class="cart-count" id="newCount" hidden></span></button>
+        <button type="button" data-tab="products">Товары</button>
+        <button type="button" data-tab="settings">Настройки</button>
+      </nav>
+      <button class="text-button" id="logout" type="button">Выйти</button>
+    </header>
+
+    <main class="admin">
+      <p class="note" id="whatsappWarning" hidden>Название Floria пока не открывает WhatsApp: добавьте номер в настройках.</p>
+      <p class="note" id="kaspiWarning" hidden>Клиенты пока не могут оплатить заказ: добавьте ссылку Kaspi Pay в настройках.</p>
+
+      <section id="orders">
+        <h1>Заказы</h1>
+        <ul class="order-list" id="orderList"></ul>
+      </section>
+
+      <section id="products" hidden>
+        <div class="admin-title">
+          <h1>Товары</h1>
+          <button class="button" id="newProduct" type="button">Добавить товар</button>
+        </div>
+        <ul class="product-list" id="productList"></ul>
+      </section>
+
+      <section id="settings" hidden>
+        <h1>Настройки</h1>
+        <form class="form settings-form" id="settingsForm">
+          <fieldset>
+            <legend>Оплата через Kaspi</legend>
+            <label>Ссылка Kaspi Pay
+              <input name="kaspiLink" type="url" placeholder="https://pay.kaspi.kz/pay/…">
+              <small>Скопируйте её в приложении Kaspi Pay.</small>
+            </label>
+            <label>QR-код Kaspi, если есть <input id="qrFile" type="file" accept="image/*"></label>
+            <div class="qr-preview" id="qrPreview" hidden>
+              <img alt="QR-код Kaspi">
+              <button class="text-button" id="removeQr" type="button">Убрать QR-код</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Доставка</legend>
+            <div class="form-row">
+              <label>Цена доставки, ₸ <input name="deliveryPrice" type="number" min="0" step="1" required></label>
+              <label>Бесплатно от, ₸ <input name="freeDeliveryFrom" type="number" min="0" step="1" required></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Контакты на сайте</legend>
+            <label>Номер WhatsApp
+              <input name="whatsapp" type="tel" maxlength="30" placeholder="+7 700 000 00 00">
+              <small>Откроется, когда клиент нажмёт на название Floria.</small>
+            </label>
+            <label>Города доставки через запятую <input name="cities" maxlength="1000" required></label>
+            <label>Адрес <input name="address" maxlength="200"></label>
+            <div class="form-row">
+              <label>Телефон <input name="phone" type="tel" maxlength="30"></label>
+              <label>Почта <input name="email" type="email" maxlength="100"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Цена за стебель в конструкторе, ₸</legend>
+            <div class="stem-prices" id="stemPrices"></div>
+          </fieldset>
+          <p class="form-error" id="settingsError" role="alert"></p>
+          <button class="button" type="submit">Сохранить настройки</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Добавление и изменение товара -->
+  <dialog class="cart" id="productDialog" aria-labelledby="productTitle">
+    <div class="cart-head">
+      <h2 id="productTitle"></h2>
+      <button class="text-button" id="closeProduct" type="button">Закрыть</button>
+    </div>
+    <form class="form" id="productForm">
+      <div class="photo-preview" id="photoPreview"></div>
+      <label>Фото <input id="photoFile" type="file" accept="image/*"></label>
+      <label>Название <input name="name" maxlength="80" required></label>
+      <label>Описание <textarea name="text" rows="3" maxlength="500" required></textarea></label>
+      <div class="form-row">
+        <label>Цена, ₸ <input name="price" type="number" min="1" max="10000000" step="1" required></label>
+        <label>Категория <select name="category"></select></label>
+      </div>
+      <fieldset class="flower-picker">
+        <legend>Какие цветы внутри</legend>
+        <div class="chips" id="flowerPicker"></div>
+      </fieldset>
+      <label class="check"><input name="visible" type="checkbox"> Показывать в магазине</label>
+      <p class="form-error" id="productError" role="alert"></p>
+      <button class="button" id="saveProduct" type="submit">Сохранить товар</button>
+      <button class="text-button" id="deleteProduct" type="button">Удалить товар</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/flowers.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

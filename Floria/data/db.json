@@ -1,0 +1,317 @@
+{
+  "admin": {
+    "login": "123",
+    "salt": "6922f74b631d6af2687bbc373a5f1fbf",
+    "hash": "7ece2f6b8af0ca20aa3260c0339f38a3ca8e1709940c67abc16bfd60206446409e44caedb9999ae150ec62d34e0b6950ab475aeb3af96d287ebe99458c1accb2"
+  },
+  "nextOrder": 1003,
+  "orders": [
+    {
+      "number": 1002,
+      "token": "f3492df6ac7e508f0bf40593b13c36d1",
+      "createdAt": "2026-12-22T04:21:55.034Z",
+      "name": "Айнара",
+      "phone": "8 7000000000",
+      "city": "Астана",
+      "address": "Жубанова 10",
+      "date": "2026-12-22",
+      "time": "12:00–15:00",
+      "card": "",
+      "items": [
+        {
+          "name": "Роза",
+          "text": "Роза 40 штук",
+          "price": 30000,
+          "qty": 1
+        }
+      ],
+      "delivery": 2000,
+      "total": 32000,
+      "payment": "paid",
+      "status": "assembling"
+    },
+    {
+      "number": 1001,
+      "token": "5733377ff5b5e3df93e4847fc1bd0b4f",
+      "createdAt": "2026-12-22T04:14:52.851Z",
+      "name": "Айнара",
+      "phone": "8 7000000000",
+      "city": "Астана",
+      "address": "Жубанова 10",
+      "date": "2026-12-22",
+      "time": "12:00–15:00",
+      "card": "",
+      "items": [
+        {
+          "name": "Лаванда",
+          "text": "Лаванда",
+          "price": 13900,
+          "qty": 1
+        },
+        {
+          "name": "Доллар",
+          "text": "Доллар в горшках",
+          "price": 3500,
+          "qty": 1
+        },
+        {
+          "name": "Роза",
+          "text": "Роза 40 штук",
+          "price": 30000,
+          "qty": 1
+        }
+      ],
+      "delivery": 0,
+      "total": 47400,
+      "payment": "waiting",
+      "status": "assembling"
+    }
+  ],
+  "settings": {
+    "currency": "₸",
+    "deliveryPrice": 2000,
+    "freeDeliveryFrom": 60000,
+    "maxStems": 25,
+    "address": "Жубанова 10",
+    "phone": "87076162005",
+    "email": "",
+    "kaspiLink": "",
+    "kaspiQr": "/uploads/0918f914455184c3ba8017971b0d4e65.png",
+    "cities": [
+      "Астана",
+      "Алматы",
+      "Шымкент",
+      "Тараз",
+      "Семей"
+    ],
+    "whatsapp": "77076162005"
+  },
+  "stems": {
+    "rose": {
+      "name": "Роза",
+      "price": 900
+    },
+    "peony": {
+      "name": "Пион",
+      "price": 1800
+    },
+    "tulip": {
+      "name": "Тюльпан",
+      "price": 600
+    },
+    "daisy": {
+      "name": "Ромашка",
+      "price": 400
+    },
+    "sunflower": {
+      "name": "Подсолнух",
+      "price": 1100
+    },
+    "lavender": {
+      "name": "Лаванда",
+      "price": 350
+    },
+    "eucalyptus": {
+      "name": "Эвкалипт",
+      "price": 500
+    }
+  },
+  "products": [
+    {
+      "id": "f9136045-c898-4c21-93f8-f12ba71fdfaf",
+      "name": "Ранункулюсы",
+      "text": "Ранункулюсы",
+      "price": 50000,
+      "category": "mix",
+      "color": "#F9C6D8",
+      "photo": "/uploads/529d8e108534f54cde43cd413e5c016f.jpg",
+      "flowers": [
+        "Ранункулюсы"
+      ],
+      "visible": true
+    },
+    {
+      "id": "a94a3a0d-0335-409b-901e-1846805fa2c9",
+      "name": "Эустома",
+      "text": "Эустома",
+      "price": 32000,
+      "category": "mix",
+      "color": "#CFE5C4",
+      "photo": "/uploads/b02c75ae0b06dac6e1b17d74644f04e3.jpg",
+      "flowers": [
+        "Эустомы"
+      ],
+      "visible": true
+    },
+    {
+      "id": "4213136e-13d1-4120-b4d7-ab977195e2b8",
+      "name": "Гортензия",
+      "text": "нежные свежие гортензия",
+      "price": 30000,
+      "category": "mix",
+      "color": "#FFE08A",
+      "photo": "/uploads/36eb9a7a845d787809c6a467dcf0e6ed.jpg",
+      "flowers": [
+        "Гортензии"
+      ],
+      "visible": true
+    },
+    {
+      "id": "86c37a20-2c1e-4a71-8055-bf0c97fd48d0",
+      "name": "Хризантема",
+      "text": "Нежная хризантема",
+      "price": 7000,
+      "category": "mix",
+      "color": "#BFDDF2",
+      "photo": "/uploads/cc64c70ff68bc047f4b1f1c9e34ccb79.jpg",
+      "flowers": [
+        "Хризантемы"
+      ],
+      "visible": true
+    },
+    {
+      "id": "6eda6840-81e5-4c54-adc8-d6271cafa1cf",
+      "name": "Пионовидные розы",
+      "text": "Свежие пионовидные розы",
+      "price": 35000,
+      "category": "mix",
+      "color": "#F9C6D8",
+      "photo": "/uploads/30efa7e3db0a66e746b0eb5ab61bb50e.jpg",
+      "flowers": [
+        "Пионовидные розы"
+      ],
+      "visible": true
+    },
+    {
+      "id": "c3aa95d8-796b-4826-aeb4-7f368272d107",
+      "name": "Доллар",
+      "text": "Доллар в горшках",
+      "price": 3500,
+      "category": "pot",
+      "color": "#CFE5C4",
+      "photo": "/uploads/4bfb8a53f0fc8ac5aa99df08f304140e.jpg",
+      "flowers": [],
+      "visible": true
+    },
+    {
+      "id": "july",
+      "name": "Роза",
+      "category": "mix",
+      "price": 30000,
+      "color": "#F9C6D8",
+      "text": "Роза 40 штук",
+      "stems": {
+        "sunflower": 3,
+        "daisy": 6,
+        "lavender": 4,
+        "eucalyptus": 2
+      },
+      "photo": "/uploads/e30d858820f251aadcceaf38fd829b3e.jpg",
+      "visible": true,
+      "flowers": [
+        "Розы",
+        "Ромашки"
+      ]
+    },
+    {
+      "id": "roses",
+      "name": "Пиона",
+      "category": "mix",
+      "price": 40000,
+      "color": "#BFDDF2",
+      "text": "Пиона 50 шт",
+      "stems": {
+        "rose": 11
+      },
+      "photo": "/uploads/1a8ea5c3b7dc782a8936c9f482e6cf8e.jpg",
+      "visible": true,
+      "flowers": [
+        "Пионы"
+      ]
+    },
+    {
+      "id": "peonies",
+      "name": "Лаванда",
+      "category": "mix",
+      "price": 13900,
+      "color": "#FFE08A",
+      "text": "Лаванда",
+      "stems": {
+        "peony": 7,
+        "eucalyptus": 4
+      },
+      "photo": "/uploads/1a5a43f0af71e38449bf54d9851eec83.jpg",
+      "visible": true,
+      "flowers": [
+        "Лаванда"
+      ]
+    },
+    {
+      "id": "lavpot",
+      "name": "Тюльпани",
+      "category": "mono",
+      "price": 700,
+      "color": "#CFE5C4",
+      "text": "Свежие тюльпани 1штук",
+      "stems": {
+        "lavender": 11
+      },
+      "photo": "/uploads/27da3624756741fad7820ebef7e581c5.jpg",
+      "visible": true,
+      "flowers": [
+        "Тюльпаны"
+      ]
+    },
+    {
+      "id": "date",
+      "name": "Первое свидание",
+      "category": "mix",
+      "price": 20000,
+      "color": "#FFE08A",
+      "text": "Гортензия",
+      "stems": {
+        "rose": 4,
+        "tulip": 4,
+        "daisy": 4,
+        "eucalyptus": 3
+      },
+      "photo": "/uploads/511b710fa3a1ae862291fd83a8cf08bc.jpg",
+      "visible": true,
+      "flowers": [
+        "Гортензии"
+      ]
+    },
+    {
+      "id": "tulips",
+      "name": "Орхидея",
+      "category": "mix",
+      "price": 8900,
+      "color": "#CFE5C4",
+      "text": "Орхидея",
+      "stems": {
+        "tulip": 15
+      },
+      "photo": "/uploads/82624dc315c2a3bc704261922e309d2b.jpg",
+      "visible": true,
+      "flowers": [
+        "Орхидеи"
+      ]
+    },
+    {
+      "id": "daisypot",
+      "name": "Садовая ромашка",
+      "category": "mono",
+      "price": 500,
+      "color": "#F9C6D8",
+      "text": "ромашка 1 шт 500тг",
+      "stems": {
+        "daisy": 8
+      },
+      "photo": "/uploads/07099fac0bfc81de4412b1ebc17eb688.jpg",
+      "visible": true,
+      "flowers": [
+        "Ромашки"
+      ]
+    }
+  ]
+}
